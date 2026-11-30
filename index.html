@@ -662,6 +662,66 @@ main > .reward #count{font-size:10px;white-space:nowrap}
 main > .reward .stars{margin:0;font-size:14px;letter-spacing:1.5px;text-align:right;overflow-wrap:anywhere;max-width:42vw;line-height:1.2}
 main > .reward #message{grid-column:1 / -1;margin:0;text-align:center;font-size:11px;line-height:1.3}
 @media(max-width:380px){main > .reward{gap:3px 5px;padding:5px 7px}main > .reward .reward-head{gap:4px}main > .reward #count{font-size:9px}main > .reward .stars{font-size:12px;letter-spacing:1px}}
+
+/* Compact one-screen mission dashboard; scroll remains available for long lists. */
+main{max-width:1150px;padding:8px 10px 12px}
+header{padding:7px 12px 10px;border-radius:16px;margin-bottom:8px}
+header::after{bottom:3px;height:2px}
+.hero-top{gap:8px}
+.hero-copy::before{margin:0 0 3px;padding:2px 7px;font-size:8px}
+header h1{font-size:clamp(18px,2.6vw,24px);margin:0 0 3px;line-height:1.15}
+header p{display:none}
+#date{font-size:10px;padding:2px 7px}
+.hero-art{width:70px}
+.hero-gauge{margin:4px 0 4px;max-width:none;gap:6px}
+.hero-gauge .track{height:28px;padding-top:3px;padding-bottom:3px}
+.hero-gauge .track::after{width:24px;height:24px}
+.hero-gauge .fill::after{height:23px;width:34px}
+header .reward{z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 8px;padding:3px 7px;margin:4px 0 0;border-radius:9px;border-bottom-width:1.5px;text-align:left;box-shadow:none}
+header .reward-head{justify-content:flex-start;gap:5px;flex-wrap:wrap}
+header .quest-chip{font-size:8px;padding:1px 5px;white-space:nowrap}
+header #count{font-size:10px;white-space:nowrap}
+header .stars{margin:0;font-size:15px;letter-spacing:1.3px;line-height:1.2;text-align:right;max-width:45vw;overflow-wrap:anywhere}
+header #message{grid-column:1/-1;margin:0;text-align:center;font-size:10px;line-height:1.25}
+.dashboard{gap:8px}
+.board{gap:6px}
+.lane>h2{margin-bottom:4px;padding:2px 8px;font-size:11px}
+.task{min-height:40px;margin-bottom:4px;padding:4px 6px;gap:5px;border-radius:11px}
+.task>span:first-child{width:25px;height:25px;font-size:13px;border-radius:8px}
+.task>span:last-child{width:17px;height:17px}
+.empty{min-height:40px;padding:6px}
+.sticker-card{padding:12px 10px 8px;border-radius:15px}
+.book-art{width:54px;top:6px;right:4px}
+.sticker-card>h2{padding-right:50px;margin-bottom:3px;font-size:14px}
+.sticker-card>p{padding-right:48px;margin-bottom:5px;font-size:10px;line-height:1.3}
+.claim,.giftbutton{min-height:40px;font-size:12px;border-radius:10px}
+#stickerstatus{margin:4px 0 1px;font-size:10px;min-height:0}
+.stickergrid{max-width:210px;gap:5px;margin:7px auto 5px}
+.slot{border-radius:10px}
+.slot::before{inset:4px}
+#giftstatus{margin:5px 0;padding:4px 6px;font-size:12px}
+#history{margin-top:4px;font-size:10px}
+.main-actions{margin:6px 0 3px;gap:6px}
+.main-actions button{min-height:38px;font-size:12px}
+main>.skip{margin:2px 0;font-size:10px}
+#storage{margin:2px 0 4px}
+.utility-grid{gap:6px;margin:4px 0 0}
+.sync-card{margin:0;padding:7px 10px;border-radius:12px}
+.sync-card>h2{font-size:12px;margin:0 0 2px}
+.sync-card>p{font-size:10px;margin:0}
+.sync-card .actions{margin:3px 0 0;gap:5px}
+.sync-card .actions button{min-height:32px;font-size:10px}
+.admin-card{padding:0 10px 2px;border-radius:12px}
+.admin-card>summary{padding:9px 10px;margin:0 -10px;font-size:12px}
+@media(min-width:680px) and (orientation:landscape){
+ .dashboard{grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr)}
+ .utility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:600px) and (orientation:portrait){
+ .dashboard{grid-template-columns:minmax(0,1.6fr) minmax(210px,1fr)}
+ .utility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:599px){.stickergrid{grid-template-columns:repeat(10,minmax(0,1fr));max-width:340px;gap:3px}.slot::before{inset:3px}.hero-art{width:60px}}
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><meta name="theme-color" content="#F6F8FC"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"></head><body><main><header><div class="hero-top"><div class="hero-copy"><h1>🌟 오늘의 미션 🌟</h1><p>하나씩 끝내고, 다음 미션을 스스로 확인해요!</p><div id="date"></div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 240 210" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="ihHaloL" cx="50%" cy="47%" r="52%">
@@ -808,7 +868,7 @@ main > .reward #message{grid-column:1 / -1;margin:0;text-align:center;font-size:
   <circle cx="196" cy="132" r="1.9" fill="#0EA5E9" opacity=".55"/>
   <circle cx="46" cy="62" r="1.6" fill="#F59E0B" opacity=".7"/>
   <circle cx="188" cy="146" r="1.4" fill="#7DD3FC" opacity=".5"/>
-</svg></div></div><div class="hero-gauge"><span class="gauge-tag">EXP</span><div class="track"><div class="fill" id="fill"></div></div><span class="gauge-val" id="exp">2 / 5</span></div></header><section class="reward" aria-live="polite"><div class="reward-head"><span class="quest-chip">★ STAR BONUS</span><strong id="count">오늘의 미션 0 / 5 (기본 목록)</strong></div><div class="stars" id="stars">☆☆☆☆☆</div><h2 id="message"></h2></section><div id="compat" role="status">현재 기본 목록을 표시하고 있습니다. 이 안내가 계속 보이면 HTML 미리보기에서 자바스크립트가 실행되지 않는 상태입니다. 체크 및 저장 기능을 사용하려면 로컬 HTML 실행을 지원하는 브라우저 또는 앱에서 열어 주세요.</div><div class="dashboard"><div class="missionpanel"><div class="board"><section class="lane"><h2>📋 해야 할 일</h2><div id="todo"><div class="preview-task">📘 링크북 읽기</div><div class="preview-task">✏️ 딕테이션</div><div class="preview-task">🔤 보카테스트 준비</div><div class="preview-task">📖 유치원 책 읽기</div><div class="preview-task">🧸 자기 전 장난감·책 정리</div></div></section><section class="lane done"><h2>✅ 완료한 일</h2><div id="done"><p class="empty">완료한 미션을 모아 보세요!</p></div></section></div></div><section class="stickerbook sticker-card"><div class="book-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+</svg></div></div><div class="hero-gauge"><span class="gauge-tag">EXP</span><div class="track"><div class="fill" id="fill"></div></div><span class="gauge-val" id="exp">2 / 5</span></div><section class="reward" aria-live="polite"><div class="reward-head"><span class="quest-chip">★ STAR BONUS</span><strong id="count">오늘의 미션 0 / 5 (기본 목록)</strong></div><div class="stars" id="stars">☆☆☆☆☆</div><h2 id="message"></h2></section></header><div id="compat" role="status">현재 기본 목록을 표시하고 있습니다. 이 안내가 계속 보이면 HTML 미리보기에서 자바스크립트가 실행되지 않는 상태입니다. 체크 및 저장 기능을 사용하려면 로컬 HTML 실행을 지원하는 브라우저 또는 앱에서 열어 주세요.</div><div class="dashboard"><div class="missionpanel"><div class="board"><section class="lane"><h2>📋 해야 할 일</h2><div id="todo"><div class="preview-task">📘 링크북 읽기</div><div class="preview-task">✏️ 딕테이션</div><div class="preview-task">🔤 보카테스트 준비</div><div class="preview-task">📖 유치원 책 읽기</div><div class="preview-task">🧸 자기 전 장난감·책 정리</div></div></section><section class="lane done"><h2>✅ 완료한 일</h2><div id="done"><p class="empty">완료한 미션을 모아 보세요!</p></div></section></div></div><section class="stickerbook sticker-card"><div class="book-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="bklGold" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FEF3C7"/>
