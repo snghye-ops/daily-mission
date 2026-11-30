@@ -396,14 +396,16 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
   .lane>h2{font-size:11px;gap:4px;margin-bottom:7px;letter-spacing:0;padding:0 1px}
   .lane>h2 span{font-size:11px}
   .task{
-    display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon mark" "text text";
-    align-items:start;gap:5px 5px;min-height:0;margin:0 0 6px;padding:8px 9px 9px;
-    font-size:13px;line-height:1.35;border-radius:12px;letter-spacing:-.02em;
+    display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:0;margin:0 0 6px;padding:8px;
+    font-size:12.5px;line-height:1.35;border-radius:12px;letter-spacing:-.02em;
   }
   .task:hover{transform:none;border-color:var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04)}
-  .task>span:first-child{grid-area:icon;width:24px;height:24px;font-size:12.5px;border-radius:7px}
-  .task>span:nth-child(2){grid-area:text;font-size:13px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
-  .task>span:last-child{grid-area:mark;justify-self:end;align-self:start;width:18px;height:18px;font-size:10px}
+  .task>span:first-child{flex:0 0 auto;width:23px;height:23px;font-size:12.5px;border-radius:7px}
+  .task>span:nth-child(2){
+    flex:1 1 auto;min-width:0;text-align:left;font-size:12.5px;line-height:1.35;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .task>span:last-child{flex:0 0 auto;width:17px;height:17px;font-size:10px}
   .empty{min-height:52px;padding:8px 6px;font-size:10.5px;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
   .reward{padding:11px 12px}
 
