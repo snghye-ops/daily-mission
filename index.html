@@ -785,6 +785,30 @@ main{width:100%;max-width:none;padding:5px max(6px,env(safe-area-inset-right)) 8
  .dashboard{grid-template-columns:minmax(0,1.2fr) minmax(235px,1fr)}
  .stickergrid{max-width:275px;width:100%}
 }
+
+/* Equal-height mission lanes and reward panel; cards redistribute available height. */
+.dashboard{align-items:stretch}
+.missionpanel{display:flex;flex-direction:column;min-width:0}
+.board{flex:1;align-items:stretch}
+.lane{display:flex;flex-direction:column;min-width:0}
+.lane>h2{align-self:flex-start;flex:none;white-space:nowrap}
+#todo,#done{display:flex;flex-direction:column;flex:1 1 auto;gap:4px;min-width:0}
+#todo .task,#done .task{flex:1 1 0;min-height:40px;margin:0}
+#todo .empty,#done .empty{flex:1 1 auto;min-height:40px}
+@media(min-width:600px) and (orientation:portrait),(min-width:680px) and (orientation:landscape){
+ .dashboard{min-height:clamp(340px,calc(100vh - 235px),660px);min-height:clamp(340px,calc(100dvh - 235px),660px)}
+ .sticker-card{display:flex;flex-direction:column;align-self:stretch;padding:14px 14px 12px}
+ .sticker-card>h2{font-size:16px}
+ .sticker-card>p{font-size:12px}
+ .sticker-card .claim,.sticker-card .giftbutton{flex:none;min-height:42px}
+ .sticker-card .stickergrid{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(52px,1fr));width:100%;max-width:none;gap:8px;margin:10px 0;align-content:stretch}
+ .sticker-card .slot{aspect-ratio:auto;min-height:52px;min-width:0;font-size:15px}
+ .sticker-card .slot.earned{font-size:0;background-size:contain}
+ .sticker-card .slot::before{inset:6px}
+ .sticker-card #giftstatus{flex:none;padding:6px;font-size:13px}
+ .sticker-card #history{flex:none}
+ #todo .task,#done .task{min-height:42px}
+}
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><meta name="theme-color" content="#F6F8FC"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"></head><body><main><header><div class="hero-top"><div class="hero-copy"><h1>🌟 오늘의 미션 🌟</h1><p>하나씩 끝내고, 다음 미션을 스스로 확인해요!</p><div id="date"></div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 240 210" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="ihHaloL" cx="50%" cy="47%" r="52%">
