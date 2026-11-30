@@ -644,20 +644,13 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:600;color:#5A7089}
 }
 
 
-/* Gold energy gauge: contrast against the blue spaceship header. */
-.hero-gauge .track{
- background:linear-gradient(180deg,#283951 0%,#17263D 55%,#101C30 100%);
- box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 0 0 1px #B88C40,0 3px 0 rgba(87,61,22,.35);
-}
-.hero-gauge .track::before{
- background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 2px),rgba(255,222,137,.28) calc(20% - 2px) 20%);
-}
+/* Purple energy fill on original spaceship flight track. */
 .hero-gauge .fill{
- background:linear-gradient(180deg,#FFF3AE 0%,#FFDA50 36%,#F8B926 72%,#D98A09 100%);
- box-shadow:0 0 9px rgba(255,201,62,.65),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(165,96,0,.35);
+ background:linear-gradient(180deg,#E9D5FF 0%,#C084FC 32%,#9333EA 75%,#6D28D9 100%);
+ box-shadow:0 0 9px rgba(147,51,234,.55),inset 0 2px 0 rgba(255,255,255,.72),inset 0 -2px 4px rgba(76,29,149,.35);
 }
 .hero-gauge .fill::before{
- background:radial-gradient(60% 60% at 70% 50%,rgba(255,218,80,.85) 0%,rgba(255,157,24,.4) 45%,rgba(255,157,24,0) 78%);
+ background:radial-gradient(60% 60% at 70% 50%,rgba(192,132,252,.85) 0%,rgba(147,51,234,.4) 45%,rgba(147,51,234,0) 78%);
 }
 .hero-gauge .fill[style*="width: 0%"]{background:none;box-shadow:none}
 .hero-gauge .fill[style*="width: 0%"]::before{opacity:0}
