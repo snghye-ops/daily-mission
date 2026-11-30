@@ -643,6 +643,24 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:600;color:#5A7089}
   *{transition:none!important;animation:none!important}
 }
 
+
+/* Gold energy gauge: contrast against the blue spaceship header. */
+.hero-gauge .track{
+ background:linear-gradient(180deg,#283951 0%,#17263D 55%,#101C30 100%);
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 0 0 1px #B88C40,0 3px 0 rgba(87,61,22,.35);
+}
+.hero-gauge .track::before{
+ background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 2px),rgba(255,222,137,.28) calc(20% - 2px) 20%);
+}
+.hero-gauge .fill{
+ background:linear-gradient(180deg,#FFF3AE 0%,#FFDA50 36%,#F8B926 72%,#D98A09 100%);
+ box-shadow:0 0 9px rgba(255,201,62,.65),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(165,96,0,.35);
+}
+.hero-gauge .fill::before{
+ background:radial-gradient(60% 60% at 70% 50%,rgba(255,218,80,.85) 0%,rgba(255,157,24,.4) 45%,rgba(255,157,24,0) 78%);
+}
+.hero-gauge .fill[style*="width: 0%"]{background:none;box-shadow:none}
+.hero-gauge .fill[style*="width: 0%"]::before{opacity:0}
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><meta name="theme-color" content="#F6F8FC"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"></head><body><main><header><div class="hero-top"><div class="hero-copy"><h1>🌟 오늘의 미션 🌟</h1><p>하나씩 끝내고, 다음 미션을 스스로 확인해요!</p><div id="date"></div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 240 210" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="ihHaloL" cx="50%" cy="47%" r="52%">
