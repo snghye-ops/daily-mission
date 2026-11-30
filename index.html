@@ -84,7 +84,7 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
   flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;
   background:var(--gray-soft);border-radius:9px;font-size:15px;line-height:1;
 }
-.task>span:nth-child(2){flex:1 1 auto;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.task>span:nth-child(2){flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:keep-all;line-height:1.3}
 .task>span:last-child{
   flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
   background:#F1F5F9;color:#A3AEBC;font-size:12px;font-weight:700;line-height:1;
@@ -108,46 +108,148 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
 .stars{margin:3px 0 2px;font-size:clamp(18px,2.4vw,21px);letter-spacing:3px;line-height:1.2;color:var(--gold)}
 #message{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 
-/* ---------- 칭찬스티커 카드 ---------- */
+/* ---------- 칭찬스티커 카드 (보상 하이라이트) ---------- */
 .sticker-card{
-  position:relative;margin:0;padding:16px;text-align:center;overflow:hidden;
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);
+  position:relative;margin:0;padding:20px 16px 16px;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(130% 84% at 92% -16%, #FFEEC0 0%, rgba(255,238,192,0) 62%),
+    radial-gradient(120% 70% at 4% 110%, #FFF6E2 0%, rgba(255,246,226,0) 58%),
+    linear-gradient(178deg,#FFFEFA 0%,#FFFAED 46%,#FFF3DC 100%);
+  border:1px solid #EFD69C;border-radius:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 12px 28px rgba(178,120,14,.13),0 2px 6px rgba(178,120,14,.07);
 }
-.book-art{position:absolute;top:12px;right:12px;width:68px;opacity:.95}
-.book-art svg{display:block;width:100%;height:auto}
-.sticker-card>h2{margin:0 0 6px;padding-right:66px;text-align:left;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-.sticker-card>p{margin:0 0 12px;padding-right:60px;text-align:left;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.55}
+.sticker-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,#FBE3A0 0%,#F3AE1F 24%,#FBD24A 50%,#F3AE1F 76%,#FBE3A0 100%);
+  box-shadow:0 1px 7px rgba(240,160,10,.35);
+}
+.book-art{
+  position:absolute;top:6px;right:6px;width:96px;
+  filter:drop-shadow(0 5px 10px rgba(180,120,10,.18)) drop-shadow(0 0 14px rgba(255,214,120,.75));
+}
+.book-art svg{display:block;width:100%;height:auto;overflow:visible}
+.sticker-card>h2{
+  margin:0 0 6px;padding-right:92px;text-align:left;
+  font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:#7C4A08;
+}
+.sticker-card>p{margin:0 0 14px;padding-right:86px;text-align:left;font-size:11.5px;font-weight:600;color:#9C7A42;line-height:1.55}
 .claim{
-  display:block;width:100%;min-height:46px;padding:0 16px;border:0;border-radius:12px;
-  background:var(--gold);color:#1E293B;font-size:14px;font-weight:800;letter-spacing:-.01em;
-  box-shadow:0 6px 16px rgba(245,158,11,.22);
-  transition:box-shadow .16s ease,transform .16s ease,background .16s ease;
+  position:relative;display:block;width:100%;min-height:48px;padding:0 16px;overflow:hidden;
+  border:1px solid #E4A008;border-radius:13px;
+  background:linear-gradient(180deg,#FFD75E 0%,#F9B62C 52%,#F09C08 100%);
+  color:#3D2703;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px rgba(240,156,8,.28);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
 }
-.claim:not(:disabled):hover{background:#E8890A;box-shadow:0 10px 22px rgba(245,158,11,.28);transform:translateY(-1px)}
-.claim:disabled{background:#F1F4F8;color:#A8B3C1;box-shadow:none}
-#stickerstatus{min-height:16px;margin:8px 0 4px;font-size:11.5px;font-weight:600;color:#7A8798;line-height:1.45;text-align:left}
-.stickergrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:310px;margin:12px auto}
+.claim:not(:disabled){animation:claimPulse 2.6s ease-in-out infinite}
+.claim:not(:disabled)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(102deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.72) 48%,rgba(255,255,255,0) 64%);
+  background-size:250% 100%;background-position:150% 0;
+  animation:claimShine 3.2s ease-in-out infinite;
+}
+.claim:not(:disabled):hover{
+  filter:saturate(1.06);transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 24px rgba(240,156,8,.34);
+}
+.claim:not(:disabled):active{transform:translateY(0) scale(.996)}
+.claim:disabled{
+  background:linear-gradient(180deg,#FBFCFE 0%,#F3F6FA 100%);color:#A8B3C1;
+  border-color:#E7EDF3;text-shadow:none;animation:none;
+  box-shadow:inset 0 1px 0 #fff;
+}
+#stickerstatus{min-height:16px;margin:9px 0 2px;font-size:11.5px;font-weight:700;color:#9C7A42;line-height:1.45;text-align:left}
+.stickergrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:316px;margin:14px auto 10px}
 .slot{
-  aspect-ratio:1;display:grid;place-items:center;border-radius:12px;
-  background:var(--gray-soft);border:1px solid #EAEEF3;
-  font-size:12.5px;font-weight:700;color:#AEB9C6;
+  position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:14px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FCF9F1 100%);
+  border:1.5px dashed #E7D6AE;
+  font-size:12.5px;font-weight:800;color:#BAA478;
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(140,100,20,.05);
+}
+.slot::before{
+  content:"";position:absolute;inset:6px;border-radius:50%;
+  border:1px dashed rgba(214,185,130,.6);pointer-events:none;
+}
+.slot:last-child{
+  border-style:solid;border-color:#E9B84C;
+  background:linear-gradient(180deg,#FFFDF4 0%,#FFF1CE 100%);
+  color:#A9761A;
+  box-shadow:0 0 0 2px rgba(245,158,11,.12),inset 0 1px 0 #fff,0 3px 8px rgba(240,160,10,.14);
+}
+.slot:last-child::before{border-color:rgba(233,184,76,.75)}
+.slot:last-child:not(.earned)::after{
+  content:"🎁";position:absolute;top:-8px;right:-6px;font-size:15px;line-height:1;
+  filter:drop-shadow(0 1px 2px rgba(140,90,0,.28));
 }
 .slot.earned{
-  border-color:var(--gold-line);background:var(--gold-soft);
+  border:1.5px solid #EFC04B;
+  background-color:#EFAC22;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='34%25' cy='26%25' r='78%25'%3E%3Cstop offset='0' stop-color='%23FFF8D2'/%3E%3Cstop offset='.42' stop-color='%23FFD75F'/%3E%3Cstop offset='.78' stop-color='%23F0A616'/%3E%3Cstop offset='1' stop-color='%23D88405'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='25' fill='url(%23g)' stroke='%23C97B05' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='20.4' fill='none' stroke='%23FFF6CC' stroke-width='1.8' opacity='.85'/%3E%3Cpath d='M32 18.5 35.9 28.7 46.7 29.2 38.3 36 41.1 46.5 32 40.6 22.9 46.5 25.7 36 17.3 29.2 28.1 28.7Z' fill='%23FFFDF0' stroke='%23E79C10' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cellipse cx='24' cy='19.5' rx='9' ry='5' fill='%23FFFFFF' opacity='.5' transform='rotate(-28 24 19.5)'/%3E%3Cpath d='M51 9.5l1.7 3.7 4 .4-3 2.7 1 3.9-3.7-2.1-3.7 2.1 1-3.9-3-2.7 4-.4z' fill='%23FFEFB4'/%3E%3Cpath d='M10 26l1.3 2.8 3 .3-2.3 2 .8 3-2.8-1.6-2.8 1.6.8-3-2.3-2 3-.3z' fill='%23FFF4CB'/%3E%3Cpath d='M47 50l1.3 2.8 3 .3-2.3 2 .8 3-2.8-1.6-2.8 1.6.8-3-2.3-2 3-.3z' fill='%23FFF4CB'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:96%;
   font-size:0;color:transparent;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.1l2.62 5.42 5.96.78-4.37 4.13 1.12 5.9L12 16.4l-5.33 2.93 1.12-5.9L3.42 9.3l5.96-.78z' fill='%23F59E0B' stroke='%23F59E0B' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:center;background-size:64%;
-  box-shadow:0 2px 6px rgba(245,158,11,.16);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.85),
+    inset 0 -3px 7px rgba(175,105,0,.28),
+    0 4px 10px rgba(215,120,6,.32),
+    0 0 16px rgba(251,191,36,.45);
+  animation:stampPop .46s cubic-bezier(.2,1.55,.5,1) both;
 }
-#giftstatus{margin:10px 0 6px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.slot.earned::before{display:none}
+.slot.earned::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 64%);
+  background-size:260% 100%;background-position:160% 0;
+  animation:slotShine 4s ease-in-out infinite;
+}
+.slot.earned:last-child{
+  border-color:#E09A0B;
+  box-shadow:0 0 0 2px rgba(240,160,10,.3),inset 0 2px 2px rgba(255,255,255,.8),0 5px 12px rgba(215,120,6,.36),0 0 20px rgba(251,191,36,.5);
+}
+.slot.earned:last-child::before{
+  content:"🎁";display:grid;place-items:center;position:absolute;inset:auto;top:-9px;right:-7px;
+  width:auto;height:auto;border:0;border-radius:0;font-size:15px;line-height:1;
+  filter:drop-shadow(0 1px 2px rgba(140,90,0,.32));
+}
+.sticker-card:has(.giftbutton:not(:disabled)) #giftstatus{
+  background:linear-gradient(180deg,#FFF9DF 0%,#FFE9A6 100%);border-color:#EBC05A;color:#6E4104;
+  box-shadow:0 4px 12px rgba(233,178,63,.26),inset 0 1px 0 rgba(255,255,255,.9);
+}
+#giftstatus{
+  display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;
+  margin:12px 0 8px;padding:9px 12px;border-radius:12px;
+  background:rgba(255,255,255,.72);border:1px solid #F0DFB4;
+  font-size:13px;font-weight:800;color:#8A5A06;letter-spacing:-.01em;
+  box-shadow:inset 0 1px 0 #fff;
+}
 .giftbutton{
-  display:block;width:100%;min-height:44px;padding:0 14px;border-radius:12px;
-  background:var(--surface);border:1px solid var(--border);color:var(--ink-2);
-  font-size:13px;font-weight:700;
+  display:block;width:100%;min-height:46px;padding:0 14px;border-radius:12px;
+  background:rgba(255,255,255,.62);border:1px solid #EBDDBD;color:#A38A5F;
+  font-size:13px;font-weight:800;letter-spacing:-.01em;
+  transition:transform .16s ease,box-shadow .16s ease;
 }
-.giftbutton:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
-.giftbutton:not(:disabled):hover{background:#0F172A}
-.giftbutton:disabled{opacity:.55}
+.giftbutton:not(:disabled){
+  background:linear-gradient(180deg,#FFFDF2 0%,#FFEBB0 54%,#FFD877 100%);
+  border:1.5px solid #E9B23F;color:#6E4104;
+  box-shadow:0 0 0 2px rgba(16,185,129,.22),0 8px 18px rgba(233,178,63,.3),inset 0 1px 0 rgba(255,255,255,.9);
+  animation:giftGlow 2.8s ease-in-out infinite;
+}
+.giftbutton:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 0 0 3px rgba(16,185,129,.28),0 11px 22px rgba(233,178,63,.36)}
+.giftbutton:disabled{opacity:.9}
+#history{margin:10px 0 0;padding:0;text-align:center;font-size:11px;color:#A98F63}
+@keyframes claimPulse{
+  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px rgba(240,156,8,.28),0 0 0 0 rgba(251,191,36,.4)}
+  70%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(240,156,8,.34),0 0 0 8px rgba(251,191,36,0)}
+}
+@keyframes claimShine{0%,42%{background-position:150% 0}100%{background-position:-60% 0}}
+@keyframes slotShine{0%,48%{background-position:160% 0}100%{background-position:-70% 0}}
+@keyframes stampPop{0%{transform:scale(.5) rotate(-16deg);opacity:0}62%{transform:scale(1.09) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes giftGlow{
+  0%,100%{box-shadow:0 0 0 2px rgba(16,185,129,.22),0 8px 18px rgba(233,178,63,.3),inset 0 1px 0 rgba(255,255,255,.9)}
+  50%{box-shadow:0 0 0 3px rgba(16,185,129,.32),0 10px 24px rgba(233,178,63,.44),inset 0 1px 0 rgba(255,255,255,.9)}
+}
 
 /* ---------- 액션 버튼 ---------- */
 .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
@@ -289,19 +391,33 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
   header h1{font-size:19.5px;line-height:1.3}
   header p{font-size:11.5px;margin-bottom:8px}
   #date{font-size:11px;padding:3px 9px}
-  .board{gap:8px;grid-template-columns:minmax(0,1fr)}
-  .task{min-height:44px;gap:7px;padding:7px 8px;font-size:12.5px;border-radius:12px}
-  .task>span:first-child{width:26px;height:26px;font-size:13px;border-radius:8px}
-  .task>span:last-child{width:22px;height:22px;font-size:11px}
-  .lane>h2{font-size:11.5px;margin-bottom:7px}
+  /* 폰에서도 해야 할 일 · 완료한 일 나란히 2단 */
+  .board{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lane>h2{font-size:11px;gap:4px;margin-bottom:7px;letter-spacing:0;padding:0 1px}
+  .lane>h2 span{font-size:11px}
+  .task{
+    display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon mark" "text text";
+    align-items:start;gap:5px 5px;min-height:0;margin:0 0 6px;padding:8px 9px 9px;
+    font-size:13px;line-height:1.35;border-radius:12px;letter-spacing:-.02em;
+  }
+  .task:hover{transform:none;border-color:var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  .task>span:first-child{grid-area:icon;width:24px;height:24px;font-size:12.5px;border-radius:7px}
+  .task>span:nth-child(2){grid-area:text;font-size:13px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
+  .task>span:last-child{grid-area:mark;justify-self:end;align-self:start;width:18px;height:18px;font-size:10px}
+  .empty{min-height:52px;padding:8px 6px;font-size:10.5px;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
   .reward{padding:11px 12px}
-  .sticker-card{padding:14px}
-  .book-art{width:58px;top:10px;right:10px}
-  .sticker-card>h2{font-size:14px;padding-right:56px}
-  .sticker-card>p{padding-right:52px;font-size:11px}
-  .stickergrid{max-width:300px;gap:7px}
-  .slot{border-radius:10px;font-size:11px}
-  .claim{font-size:13.5px;min-height:45px}
+
+  .sticker-card{padding:16px 13px 14px;border-radius:18px}
+  .book-art{width:82px;top:1px;right:2px}
+  .sticker-card>h2{font-size:14px;padding-right:78px}
+  .sticker-card>p{padding-right:72px;font-size:10.8px}
+  .stickergrid{max-width:100%;gap:7px;margin:12px auto 8px}
+  .slot{border-radius:12px;font-size:11.5px}
+  .slot:last-child:not(.earned)::after{font-size:13px;top:-7px;right:-5px}
+  .claim{font-size:13.5px;min-height:47px}
+  #giftstatus{font-size:12px;padding:8px 10px;margin:11px 0 7px}
+  .giftbutton{font-size:12.5px;min-height:44px}
+  #history{font-size:10.5px}
   .modal{padding:18px;border-radius:18px;width:92%}
   .modal h2{font-size:17.5px}
   .actions button{font-size:12.5px;padding:0 13px}
@@ -314,7 +430,7 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
   header p{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
-  *{transition:none!important}
+  *{transition:none!important;animation:none!important}
 }
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><meta name="theme-color" content="#FAFAF7"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"></head><body><main><header><div class="hero-copy"><h1>🌟 오늘의 미션 🌟</h1><p>하나씩 끝내고, 다음 미션을 스스로 확인해요!</p><div id="date"></div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 240 200" aria-hidden="true" focusable="false">
   <circle cx="122" cy="102" r="84" fill="#F1FAF6"/>
@@ -368,16 +484,36 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
         fill="#F59E0B" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M225 86l1.9 4.1 4.4.4-3.4 2.9 1 4.4-3.9-2.3-3.9 2.3 1-4.4-3.4-2.9 4.4-.4z" fill="#FCD34D"/>
   <path d="M186 26l1.6 3.4 3.7.3-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.3z" fill="#FCD34D"/>
-</svg></div></header><div id="compat" role="status">현재 기본 목록을 표시하고 있습니다. 이 안내가 계속 보이면 HTML 미리보기에서 자바스크립트가 실행되지 않는 상태입니다. 체크 및 저장 기능을 사용하려면 로컬 HTML 실행을 지원하는 브라우저 또는 앱에서 열어 주세요.</div><div class="track"><div class="fill" id="fill"></div></div><div class="dashboard"><div class="missionpanel"><div class="board"><section class="lane"><h2>📋 해야 할 일</h2><div id="todo"><div class="preview-task">📘 링크북 읽기</div><div class="preview-task">✏️ 딕테이션</div><div class="preview-task">🔤 보카테스트 준비</div><div class="preview-task">📖 유치원 책 읽기</div><div class="preview-task">🧸 자기 전 장난감·책 정리</div></div></section><section class="lane done"><h2>✅ 완료한 일</h2><div id="done"><p class="empty">완료한 미션을 모아 보세요!</p></div></section></div><section class="reward" aria-live="polite"><strong id="count">오늘의 미션 0 / 5 (기본 목록)</strong><div class="stars" id="stars">☆☆☆☆☆</div><h2 id="message"></h2></section></div><section class="stickerbook sticker-card"><div class="book-art" aria-hidden="true"><svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
-  <circle cx="48" cy="52" r="40" fill="#FFFBEB"/>
-  <path d="M20 46h56v34a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#FCD34D"/>
-  <rect x="16" y="34" width="64" height="16" rx="5" fill="#F59E0B"/>
-  <rect x="42" y="34" width="12" height="52" fill="#FFFFFF" opacity=".92"/>
-  <path d="M48 34c-6-4-15-4-15 2 0 4 7 5 15-2z" fill="#10B981"/>
-  <path d="M48 34c6-4 15-4 15 2 0 4-7 5-15-2z" fill="#10B981"/>
-  <circle cx="48" cy="34" r="4.2" fill="#10B981"/>
-  <path d="M82 4l2.9 6.1 6.6.8-5 4.7 1.4 6.5L82 18.7l-5.9 3.4 1.4-6.5-5-4.7 6.6-.8z" fill="#F59E0B"/>
-  <path d="M16 18l1.9 4.1 4.4.4-3.4 2.9 1 4.4-3.9-2.3-3.9 2.3 1-4.4-3.4-2.9 4.4-.4z" fill="#FBBF24"/>
+</svg></div></header><div id="compat" role="status">현재 기본 목록을 표시하고 있습니다. 이 안내가 계속 보이면 HTML 미리보기에서 자바스크립트가 실행되지 않는 상태입니다. 체크 및 저장 기능을 사용하려면 로컬 HTML 실행을 지원하는 브라우저 또는 앱에서 열어 주세요.</div><div class="track"><div class="fill" id="fill"></div></div><div class="dashboard"><div class="missionpanel"><div class="board"><section class="lane"><h2>📋 해야 할 일</h2><div id="todo"><div class="preview-task">📘 링크북 읽기</div><div class="preview-task">✏️ 딕테이션</div><div class="preview-task">🔤 보카테스트 준비</div><div class="preview-task">📖 유치원 책 읽기</div><div class="preview-task">🧸 자기 전 장난감·책 정리</div></div></section><section class="lane done"><h2>✅ 완료한 일</h2><div id="done"><p class="empty">완료한 미션을 모아 보세요!</p></div></section></div><section class="reward" aria-live="polite"><strong id="count">오늘의 미션 0 / 5 (기본 목록)</strong><div class="stars" id="stars">☆☆☆☆☆</div><h2 id="message"></h2></section></div><section class="stickerbook sticker-card"><div class="book-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  <circle cx="60" cy="58" r="52" fill="#FFF7E0" opacity=".75"/>
+  <circle cx="60" cy="58" r="40" fill="#FFFBEE" opacity=".85"/>
+  <circle cx="60" cy="58" r="44" fill="none" stroke="#FBE3A8" stroke-width="2" stroke-dasharray="3 6" opacity=".9"/>
+  <g stroke="#F8C544" stroke-width="3.4" stroke-linecap="round" opacity=".6">
+    <path d="M60 8v8"/><path d="M19 26l6 6"/><path d="M101 26l-6 6"/><path d="M6 58h8"/><path d="M106 58h8"/>
+  </g>
+  <g fill="none" stroke="#E39B0E" stroke-width="5.5" stroke-linecap="round">
+    <path d="M43 36c-9 0-12 5-12 10s4 11 13 11"/>
+    <path d="M77 36c9 0 12 5 12 10s-4 11-13 11"/>
+  </g>
+  <path d="M43 30h34v15a17 17 0 0 1-34 0z" fill="#F9BE2C"/>
+  <path d="M43 30h34v7a17 17 0 0 1-4 1H47a17 17 0 0 1-4-1z" fill="#FCDB7A"/>
+  <ellipse cx="51" cy="41" rx="3.6" ry="7" fill="#FFF3C4" opacity=".6"/>
+  <rect x="39" y="24" width="42" height="9" rx="4.5" fill="#FCD34D" stroke="#E39B0E" stroke-width="1.4"/>
+  <path d="M60 33.6l1.9 3.9 4.3.5-3.2 2.9.9 4.2-3.9-2.2-3.9 2.2.9-4.2-3.2-2.9 4.3-.5z" fill="#FFFBEA"/>
+  <rect x="54" y="62" width="12" height="13" fill="#E9A00F"/>
+  <rect x="45" y="74" width="30" height="9" rx="4.5" fill="#F7B733"/>
+  <rect x="40" y="81" width="40" height="9" rx="4.5" fill="#E39B0E"/>
+  <g transform="translate(14 62)">
+    <rect x="0" y="8" width="28" height="22" rx="4" fill="#FDE68A"/>
+    <rect x="-3" y="2" width="34" height="10" rx="3" fill="#FBBF24"/>
+    <rect x="11" y="2" width="8" height="28" fill="#FEF3C7"/>
+    <path d="M15 2c-5-4-11-3-10 1 1 3 6 3 10-1z" fill="#10B981"/>
+    <path d="M15 2c5-4 11-3 10 1-1 3-6 3-10-1z" fill="#10B981"/>
+    <circle cx="15" cy="2" r="3" fill="#10B981"/>
+  </g>
+  <path d="M92 62l2.2 4.8 5.2.5-3.9 3.4 1.1 5.1-4.6-2.7-4.6 2.7 1.1-5.1-3.9-3.4 5.2-.5z" fill="#FBBF24"/>
+  <path d="M30 40l1.7 3.6 4 .4-3 2.6 1 3.9-3.7-2.1-3.7 2.1 1-3.9-3-2.6 4-.4z" fill="#FCD34D"/>
+  <path d="M88 14l1.4 3 3.3.3-2.5 2.2.8 3.2-3-1.7-3 1.7.8-3.2-2.5-2.2 3.3-.3z" fill="#FDE68A"/>
 </svg></div><h2>🎁 칭찬스티커 모으기</h2><p>하루 미션을 모두 완료하면 스티커 1개!<br>10개를 모으면 선물을 받아요.</p><button class="claim" id="claim" disabled>칭찬스티커 받기</button><div id="stickerstatus" aria-live="polite"></div><div class="stickergrid" id="stickergrid"></div><h2 id="giftstatus"></h2><button class="giftbutton" id="redeem" disabled>선물 받았어요! (보호자 확인)</button><p class="skip" id="history"></p></section></div><div class="actions main-actions"><button id="choose">오늘 할 일 설정</button><button id="reset">새 하루 시작</button></div><div class="skip">완료한 카드를 다시 누르면 해야 할 일로 돌아가요.</div><div class="skip" id="storage" role="status"></div><div class="utility-grid"><section class="stickerbook sync-card"><h2>☁ 가족 동기화</h2><p id="cloudStatus" role="status">연결 준비 중 · 기존 기기 기록 유지</p><form id="cloudLogin" hidden><input id="cloudEmail" type="email" autocomplete="username" placeholder="가족 이메일" required><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="로그인 비밀번호" required><div class="actions"><button type="submit">가족 계정 로그인</button></div></form><div class="actions"><button id="cloudLogout" hidden>로그아웃</button><button id="cloudRetry" hidden>클라우드 기록 다시 연결</button><button id="cloudBackup" hidden>동기화 전 기록 백업</button></div></section><details class="stickerbook admin-card"><summary>🔒 보호자용 기록 관리</summary><p id="pinstatus"></p><div class="actions"><button id="setpin">보호자 PIN 설정 / 변경</button><button id="changeHeading">화면 제목 변경</button><button id="cancelsticker">오늘 받은 스티커 취소</button><button id="adjust">누적 스티커 개수 수정</button><button id="undogift">선물 수령 취소</button></div><p>스티커 기록을 파일로 백업해 두면 브라우저 데이터가 삭제되거나 새 버전으로 바꿀 때 복원할 수 있어요.</p><div class="actions"><button id="backup">기록 백업 파일 저장</button><button id="restore">백업 기록 복원</button></div><input id="restorefile" type="file" accept=".json,application/json" hidden><p class="skip" id="backupstatus"></p></details></div></main><div role="dialog" aria-modal="true" class="modal" id="dialog"><h2>오늘 할 일 설정</h2><p>체크하면 오늘의 미션에 포함됩니다. 이름을 수정하거나 새 항목을 추가할 수 있어요. 기본 항목은 체크를 해제하여 숨길 수 있습니다.</p><div class="edit" id="options"></div><button id="addTask" type="button">＋ 새 항목 추가</button><p id="editError" role="alert"></p><div class="book-setting"><strong>📖 유치원 책 읽기 권수</strong><div class="stepper"><button id="minus" aria-label="한 권 줄이기">−</button><output id="bookcount">1</output><span>권</span><button id="plus" aria-label="한 권 늘리기">+</button></div></div><div class="actions"><button id="save">적용하기</button><button id="cancel">취소</button></div></div><div role="dialog" aria-modal="true" aria-labelledby="headingDialogTitle" class="modal" id="headingDialog"><h2 id="headingDialogTitle">화면 제목 변경</h2><p>화면 제목을 입력하세요. 가족 동기화에 연결하면 다른 기기에도 반영됩니다. GitHub 공개 코드에는 저장되지 않습니다.</p><form id="headingForm"><label for="headingInput">화면 제목</label><input id="headingInput" type="text" maxlength="40" autocomplete="off" required><p id="headingError" role="alert" style="color:#a52b22"></p><div class="actions"><button type="submit">저장</button><button type="button" id="headingDefault">기본 제목 복원</button><button type="button" id="headingCancel">취소</button></div></form></div><div role="dialog" aria-modal="true" class="modal" id="pinDialog"><h2 id="pinTitle">보호자 확인</h2><form id="pinForm"><label>PIN <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required autocomplete="off"></label><p id="pinError" role="alert"></p><div class="actions"><button type="submit">확인</button><button type="button" id="pinCancel">취소</button></div></form></div><div role="dialog" aria-modal="true" class="modal" id="actionDialog"><h2 id="actionTitle"></h2><p id="actionText"></p><input id="actionValue" type="number" min="0" max="9999" inputmode="numeric" hidden><p id="actionError" role="alert"></p><div class="actions"><button id="actionYes">확인</button><button id="actionNo">닫기</button></div></div><script>
 window.addEventListener("error",function(e){var n=document.getElementById("compat");n.style.display="block";n.textContent="실행 오류가 발생했습니다. 다른 HTML 실행 앱이나 브라우저에서 열어 주세요. 기록을 초기화하지 마세요. 오류: "+(e.message||"확인 불가")});
 function openDialog(el){el.setAttribute('open','');el.open=true}
