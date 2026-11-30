@@ -743,7 +743,7 @@ main{width:100%;max-width:none;padding:5px max(6px,env(safe-area-inset-right)) 8
  #storage{margin:1px 0 2px}
 }
 @media(min-width:1050px) and (orientation:landscape) and (max-height:850px){
- #todo,#done{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #todo,#done{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
  #todo .task,#done .task{margin:0;min-height:44px}
  #todo .empty,#done .empty{grid-column:1/-1}
 }
@@ -767,6 +767,23 @@ main{width:100%;max-width:none;padding:5px max(6px,env(safe-area-inset-right)) 8
 }
 @media(max-width:599px){
  .stickergrid{max-width:100%;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+}
+
+/* Two mission lanes only, with a wider praise-sticker panel. */
+.board{grid-template-columns:repeat(2,minmax(0,1fr))}
+#todo,#done{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#todo .task,#done .task{margin:0}
+@media(min-width:680px) and (orientation:landscape){
+ .dashboard{grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr)}
+ .sticker-card{padding:12px 14px 10px}
+ .stickergrid{max-width:310px;width:100%;gap:7px}
+}
+@media(min-width:1050px) and (orientation:landscape) and (min-height:650px){
+ .stickergrid{max-width:350px}
+}
+@media(min-width:600px) and (orientation:portrait){
+ .dashboard{grid-template-columns:minmax(0,1.2fr) minmax(235px,1fr)}
+ .stickergrid{max-width:275px;width:100%}
 }
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><meta name="theme-color" content="#F6F8FC"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"></head><body><main><header><div class="hero-top"><div class="hero-copy"><h1>🌟 오늘의 미션 🌟</h1><p>하나씩 끝내고, 다음 미션을 스스로 확인해요!</p><div id="date"></div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 240 210" aria-hidden="true" focusable="false">
   <defs>
