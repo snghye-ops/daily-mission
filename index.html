@@ -54,8 +54,60 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
 @media(min-width:900px){.hero-art{width:172px}}
 
 /* ---------- 진행 바 ---------- */
-.track{height:6px;background:#EDF0F4;border-radius:999px;overflow:hidden;margin:14px 2px 16px}
-.fill{height:100%;width:0;background:var(--mint);border-radius:inherit;transition:width .35s cubic-bezier(.22,.61,.36,1)}
+/* ---------- 우주선 비행 트랙 (오늘의 미션 진행) ---------- */
+.track{
+  position:relative;height:32px;margin:11px 1px 9px;padding:4px 46px 4px 4px;
+  border-radius:999px;
+  background:
+    radial-gradient(56% 190% at 0% 26%,rgba(45,212,191,.26) 0%,rgba(45,212,191,0) 60%),
+    radial-gradient(50% 170% at 98% 80%,rgba(129,140,248,.24) 0%,rgba(129,140,248,0) 62%),
+    radial-gradient(circle at 9% 34%,rgba(255,255,255,0.82) 0 0.95px,rgba(255,255,255,0) 1.75px),
+    radial-gradient(circle at 17% 70%,rgba(255,255,255,0.55) 0 0.75px,rgba(255,255,255,0) 1.55px),
+    radial-gradient(circle at 25% 18%,rgba(255,255,255,0.50) 0 0.70px,rgba(255,255,255,0) 1.50px),
+    radial-gradient(circle at 31% 58%,rgba(255,255,255,0.70) 0 0.85px,rgba(255,255,255,0) 1.65px),
+    radial-gradient(circle at 38% 30%,rgba(255,255,255,0.45) 0 0.65px,rgba(255,255,255,0) 1.45px),
+    radial-gradient(circle at 46% 74%,rgba(255,255,255,0.60) 0 0.80px,rgba(255,255,255,0) 1.60px),
+    radial-gradient(circle at 52% 40%,rgba(255,255,255,0.50) 0 0.70px,rgba(255,255,255,0) 1.50px),
+    radial-gradient(circle at 58% 14%,rgba(255,255,255,0.55) 0 0.75px,rgba(255,255,255,0) 1.55px),
+    radial-gradient(circle at 65% 62%,rgba(255,255,255,0.50) 0 0.70px,rgba(255,255,255,0) 1.50px),
+    radial-gradient(circle at 71% 34%,rgba(255,255,255,0.75) 0 0.90px,rgba(255,255,255,0) 1.70px),
+    radial-gradient(circle at 78% 80%,rgba(255,255,255,0.45) 0 0.60px,rgba(255,255,255,0) 1.40px),
+    radial-gradient(circle at 84% 26%,rgba(255,255,255,0.60) 0 0.80px,rgba(255,255,255,0) 1.60px),
+    radial-gradient(circle at 90% 56%,rgba(255,255,255,0.50) 0 0.70px,rgba(255,255,255,0) 1.50px),
+    radial-gradient(circle at 96% 44%,rgba(255,255,255,0.55) 0 0.75px,rgba(255,255,255,0) 1.55px),
+    linear-gradient(180deg,#25334B 0%,#1E293B 46%,#17212F 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -2px 7px rgba(2,6,23,.5),0 6px 14px rgba(15,23,42,.13);
+}
+.track::before{
+  content:"";position:absolute;left:9px;right:34px;top:3px;height:7px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0));pointer-events:none;
+}
+.track::after{ /* 목표 행성 */
+  content:"";position:absolute;right:2px;top:50%;z-index:1;width:28px;height:28px;
+  transform:translateY(-50%);
+  background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cdefs%3E%3CradialGradient%20id=%22p%22%20cx=%2234%25%22%20cy=%2227%25%22%20r=%2278%25%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23FFF8DE%22/%3E%3Cstop%20offset=%22.38%22%20stop-color=%22%23FCD34D%22/%3E%3Cstop%20offset=%22.74%22%20stop-color=%22%23F5A012%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23C4750B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%20transform=%22rotate(-19%2032%2032)%22%3E%3Cellipse%20cx=%2232%22%20cy=%2232%22%20rx=%2229%22%20ry=%228.2%22%20fill=%22none%22%20stroke=%22%23F5B21A%22%20stroke-width=%223.6%22%20opacity=%22.5%22/%3E%3C/g%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2217.6%22%20fill=%22url(%23p)%22%20stroke=%22%23D98A08%22%20stroke-width=%221.1%22/%3E%3Cellipse%20cx=%2226%22%20cy=%2224.4%22%20rx=%226.2%22%20ry=%224%22%20fill=%22%23FFF9E2%22%20opacity=%22.6%22/%3E%3Ccircle%20cx=%2238.4%22%20cy=%2237%22%20r=%223.4%22%20fill=%22%23E39B0E%22%20opacity=%22.55%22/%3E%3Ccircle%20cx=%2227.4%22%20cy=%2236.4%22%20r=%222.3%22%20fill=%22%23E39B0E%22%20opacity=%22.42%22/%3E%3Cg%20transform=%22rotate(-19%2032%2032)%22%3E%3Cpath%20d=%22M3%2032a29%208.2%200%200%200%2058%200%22%20fill=%22none%22%20stroke=%22%23FCD34D%22%20stroke-width=%223.6%22%20stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 0 5px rgba(251,191,36,.6)) drop-shadow(0 2px 4px rgba(2,6,23,.5));
+  pointer-events:none;
+}
+.track:has(#fill[style*="100%"])::after{ /* 행성 도착 */
+  filter:drop-shadow(0 0 8px rgba(253,224,71,.95)) drop-shadow(0 0 17px rgba(245,158,11,.62));
+  animation:planetLand 2.8s ease-in-out infinite;
+}
+.fill{
+  position:relative;z-index:2;height:100%;width:0;min-width:26px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(16,185,129,.16) 0%,rgba(16,185,129,.55) 38%,#10B981 74%,#6EE7B7 100%);
+  box-shadow:0 0 7px rgba(16,185,129,.45),0 0 16px rgba(16,185,129,.26),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:width .45s cubic-bezier(.22,1,.36,1);
+}
+.fill::after{ /* 오른쪽으로 날아가는 로켓 */
+  content:"";position:absolute;left:100%;top:50%;width:34px;height:24px;margin-left:-14px;
+  transform:translateY(-50%);
+  background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2068%2048%22%3E%3Cpath%20d=%22M17%2024C12%2019%206.5%2015.5%201%2014.5c2.4%204.9%202.4%2014.1%200%2019%205.5-1%2011-4.5%2016-9.5Z%22%20fill=%22%23FB923C%22/%3E%3Cpath%20d=%22M16%2024c-3.6-3.6-7.6-6-11.6-6.8%201.4%203.4%201.4%2010.2%200%2013.6%204-.8%208-3.2%2011.6-6.8Z%22%20fill=%22%23FDE68A%22/%3E%3Cpath%20d=%22M26%2012.5C18%208%209%204%202%202.5%206%208%208%2015%208.5%2022%2013%2018%2019%2015%2026%2012.5Z%22%20fill=%22%23FFFFFF%22%20stroke=%22%23C1CEDD%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M26%2035.5C18%2040%209%2044%202%2045.5%206%2040%208%2033%208.5%2026%2013%2030%2019%2033%2026%2035.5Z%22%20fill=%22%23FFFFFF%22%20stroke=%22%23C1CEDD%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M20%2015c8-2.5%2018-3%2026-.5%208%202.5%2014%206%2018%209.5-4%203.5-10%207-18%209.5-8%202.5-18%202-26-.5-3-1-4.5-4-4.5-9S17%2016%2020%2015Z%22%20fill=%22%23FFFFFF%22%20stroke=%22%23C1CEDD%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M50%2017.4c5.6%202.2%2010.4%204.6%2013.2%206.6-2.8%202-7.6%204.4-13.2%206.6%202-4.4%202-8.8%200-13.2Z%22%20fill=%22%23DCFBF0%22/%3E%3Ccircle%20cx=%2231.5%22%20cy=%2224%22%20r=%224.8%22%20fill=%22%235EEAD4%22%20stroke=%22%230F766E%22%20stroke-width=%222%22/%3E%3Ccircle%20cx=%2229.8%22%20cy=%2222.2%22%20r=%221.6%22%20fill=%22%23FFFFFF%22%20opacity=%22.95%22/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 1px 3px rgba(2,6,23,.5)) drop-shadow(0 0 6px rgba(94,234,212,.4));
+  pointer-events:none;animation:rocketBob 3s ease-in-out infinite;
+}
+@keyframes rocketBob{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 1.2px))}}
+@keyframes planetLand{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.07)}}
 
 /* ---------- 대시보드 ---------- */
 .dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
@@ -99,14 +151,17 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
   background:rgba(255,255,255,.55);border:1px dashed #E4E9EF;border-radius:13px;
 }
 
-/* ---------- 오늘의 진행 카드 ---------- */
+/* ---------- 오늘의 진행 카드 (미션 컨트롤) ---------- */
 .reward{
-  margin-top:10px;padding:12px 14px;text-align:center;
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+  position:relative;margin-top:10px;padding:13px 15px 12px;text-align:center;
+  background:
+    radial-gradient(120% 92% at 50% -26%,#F5F8FC 0%,rgba(245,248,252,0) 68%),
+    var(--surface);
+  border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);
 }
-#count{display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.01em}
-.stars{margin:3px 0 2px;font-size:clamp(18px,2.4vw,21px);letter-spacing:3px;line-height:1.2;color:var(--gold)}
-#message{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+#count{display:block;font-size:11px;font-weight:800;color:#7C8A9E;letter-spacing:.02em}
+.stars{margin:7px 0 3px;font-size:9.5px;letter-spacing:2.8px;line-height:1;color:#C2CDDB}
+#message{margin:3px 0 0;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 
 /* ---------- 칭찬스티커 카드 (보상 하이라이트) ---------- */
 .sticker-card{
@@ -407,7 +462,8 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
   }
   .task>span:last-child{flex:0 0 auto;width:17px;height:17px;font-size:10px}
   .empty{min-height:52px;padding:8px 6px;font-size:10.5px;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
-  .reward{padding:11px 12px}
+  .reward{padding:11px 11px 10px;border-radius:16px}
+  .track{margin:10px 1px 8px}
 
   .sticker-card{padding:16px 13px 14px;border-radius:18px}
   .book-art{width:82px;top:1px;right:2px}
@@ -486,7 +542,7 @@ header p{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--muted)}
         fill="#F59E0B" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M225 86l1.9 4.1 4.4.4-3.4 2.9 1 4.4-3.9-2.3-3.9 2.3 1-4.4-3.4-2.9 4.4-.4z" fill="#FCD34D"/>
   <path d="M186 26l1.6 3.4 3.7.3-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.3z" fill="#FCD34D"/>
-</svg></div></header><div id="compat" role="status">현재 기본 목록을 표시하고 있습니다. 이 안내가 계속 보이면 HTML 미리보기에서 자바스크립트가 실행되지 않는 상태입니다. 체크 및 저장 기능을 사용하려면 로컬 HTML 실행을 지원하는 브라우저 또는 앱에서 열어 주세요.</div><div class="track"><div class="fill" id="fill"></div></div><div class="dashboard"><div class="missionpanel"><div class="board"><section class="lane"><h2>📋 해야 할 일</h2><div id="todo"><div class="preview-task">📘 링크북 읽기</div><div class="preview-task">✏️ 딕테이션</div><div class="preview-task">🔤 보카테스트 준비</div><div class="preview-task">📖 유치원 책 읽기</div><div class="preview-task">🧸 자기 전 장난감·책 정리</div></div></section><section class="lane done"><h2>✅ 완료한 일</h2><div id="done"><p class="empty">완료한 미션을 모아 보세요!</p></div></section></div><section class="reward" aria-live="polite"><strong id="count">오늘의 미션 0 / 5 (기본 목록)</strong><div class="stars" id="stars">☆☆☆☆☆</div><h2 id="message"></h2></section></div><section class="stickerbook sticker-card"><div class="book-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+</svg></div></header><div id="compat" role="status">현재 기본 목록을 표시하고 있습니다. 이 안내가 계속 보이면 HTML 미리보기에서 자바스크립트가 실행되지 않는 상태입니다. 체크 및 저장 기능을 사용하려면 로컬 HTML 실행을 지원하는 브라우저 또는 앱에서 열어 주세요.</div><div class="dashboard"><div class="missionpanel"><div class="board"><section class="lane"><h2>📋 해야 할 일</h2><div id="todo"><div class="preview-task">📘 링크북 읽기</div><div class="preview-task">✏️ 딕테이션</div><div class="preview-task">🔤 보카테스트 준비</div><div class="preview-task">📖 유치원 책 읽기</div><div class="preview-task">🧸 자기 전 장난감·책 정리</div></div></section><section class="lane done"><h2>✅ 완료한 일</h2><div id="done"><p class="empty">완료한 미션을 모아 보세요!</p></div></section></div><section class="reward" aria-live="polite"><strong id="count">오늘의 미션 0 / 5 (기본 목록)</strong><div class="track"><div class="fill" id="fill"></div></div><div class="stars" id="stars">☆☆☆☆☆</div><h2 id="message"></h2></section></div><section class="stickerbook sticker-card"><div class="book-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
   <circle cx="60" cy="58" r="52" fill="#FFF7E0" opacity=".75"/>
   <circle cx="60" cy="58" r="40" fill="#FFFBEE" opacity=".85"/>
   <circle cx="60" cy="58" r="44" fill="none" stroke="#FBE3A8" stroke-width="2" stroke-dasharray="3 6" opacity=".9"/>
